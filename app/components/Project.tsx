@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 import {
   ArrowUpRight,
-  BrainCircuit,
+  UsersRound,
   Layers3,
   Network,
   Sparkles,
@@ -32,25 +32,25 @@ const projects: Project[] = [
     github: "https://github.com/ShaktiNdra/VertiDex",
     live: "",
   },
-  {
-    number: "02",
-    title: "Multimodal Analysis",
-    category: "ARTIFICIAL INTELLIGENCE",
-    description:
-      "A multimodal analysis project exploring how different types of input can be processed to extract useful information using AI techniques.",
-    technologies: [
-      "Python",
-      "Computer Vision",
-      "NLP",
-      "Deep Learning",
-      "TensorFlow",
-    ],
-    image: "/project_02.png",
-    icon: BrainCircuit,
-    featured: false,
-    github: "https://github.com/ShaktiNdra/Rakshak",
-    live: "",
-  },
+ {
+  number: "02",
+  title: "DevCollab",
+  category: "FULL-STACK WEB DEVELOPMENT",
+  description:
+    "A developer collaboration platform where users can create communities, form project-specific groups, communicate through real-time chat, and track GitHub repository activity, including pushes and pull requests.",
+  technologies: [
+    "Next.js",
+    "TypeScript",
+    "PostgreSQL",
+    "WebSockets",
+    "GitHub API",
+  ],
+  image: "/project_02.png",
+  icon: UsersRound,
+  featured: false,
+  github: "YOUR_DEVCOLLAB_REPOSITORY_URL",
+  live: "",
+},
   {
     number: "03",
     title: "Airbnb Clone",
