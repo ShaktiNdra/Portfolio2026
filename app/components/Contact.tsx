@@ -1,4 +1,3 @@
-
 'use client';
 import Action from '../Action';
 import { useActionState } from 'react';
@@ -56,26 +55,26 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden bg-[#111111] px-5 py-24 text-[#F4EBDD] sm:px-8 sm:py-28 lg:px-12"
+      className="relative overflow-hidden bg-[#0D0F12] px-5 py-24 text-[#F5F5F5] sm:px-8 sm:py-28 lg:px-12"
     >
       {/* Background lighting */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-40 top-10 h-96 w-96 rounded-full bg-[#D58B55]/[0.07] blur-[130px]"
+        className="pointer-events-none absolute -right-40 top-10 h-96 w-96 rounded-full bg-[#C91B68]/[0.07] blur-[130px]"
       />
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-40 -left-32 h-80 w-80 rounded-full bg-[#D58B55]/5 blur-[110px]"
+        className="pointer-events-none absolute -bottom-40 -left-32 h-80 w-80 rounded-full bg-[#C91B68]/5 blur-[110px]"
       />
 
       <div className="relative mx-auto max-w-7xl">
         {/* Section heading */}
         <div className="mb-14 text-center">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#D58B55]/25 bg-[#D58B55]/[0.07] px-4 py-2">
-            <Sparkles size={14} className="text-[#D58B55]" />
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#C91B68]/25 bg-[#C91B68]/[0.07] px-4 py-2">
+            <Sparkles size={14} className="text-[#C91B68]" />
 
-            <span className="text-xs font-medium tracking-[0.2em] text-[#D58B55]">
+            <span className="text-xs font-medium tracking-[0.2em] text-[#C91B68]">
               GET IN TOUCH
             </span>
           </div>
@@ -83,12 +82,12 @@ export default function Contact() {
           <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
             Let&apos;s make something
             <br />
-            <span className="text-[#D58B55]">
+            <span className="text-[#C91B68]">
               remarkable.
             </span>
           </h2>
 
-          <p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-[#B7A99A] sm:text-base">
+          <p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-[#C7CACC] sm:text-base">
             Have an idea, a project, or an opportunity to discuss?
             I&apos;d love to hear from you. Let&apos;s turn good ideas
             into meaningful digital experiences.
@@ -98,8 +97,8 @@ export default function Contact() {
         {/* Main contact layout */}
         <div className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">
           {/* Left column */}
-          <div className="flex flex-col rounded-3xl border border-white/[0.07] bg-[#171717] p-7 sm:p-9 lg:p-10">
-            <span className="text-xs font-medium tracking-[0.2em] text-[#D58B55]">
+          <div className="flex flex-col rounded-3xl border border-white/[0.07] bg-[#18131C] p-7 sm:p-9 lg:p-10">
+            <span className="text-xs font-medium tracking-[0.2em] text-[#C91B68]">
               01 / CONTACT DETAILS
             </span>
 
@@ -107,7 +106,7 @@ export default function Contact() {
               Let&apos;s start a conversation.
             </h3>
 
-            <p className="mt-4 text-sm leading-7 text-[#B7A99A]">
+            <p className="mt-4 text-sm leading-7 text-[#C7CACC]">
               Whether it&apos;s a full-stack application, a creative
               collaboration, or a technical discussion, feel free
               to reach out.
@@ -116,14 +115,14 @@ export default function Contact() {
             {/* Email card */}
             <a
               href={`mailto:${EMAIL}`}
-              className="group mt-8 flex items-center gap-4 rounded-2xl border border-white/[0.07] bg-[#1D1D1D] p-4 transition-colors hover:border-[#D58B55]/40"
+              className="group mt-8 flex items-center gap-4 rounded-2xl border border-white/[0.07] bg-[#211923] p-4 transition-colors hover:border-[#C91B68]/40"
             >
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#D58B55]/10 text-[#D58B55]">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#C91B68]/10 text-[#C91B68]">
                 <Mail size={21} />
               </div>
 
               <div className="min-w-0 flex-1">
-                <p className="text-xs text-[#B7A99A]">
+                <p className="text-xs text-[#C7CACC]">
                   Email me at
                 </p>
 
@@ -134,18 +133,18 @@ export default function Contact() {
 
               <ArrowUpRight
                 size={18}
-                className="shrink-0 text-[#B7A99A] transition group-hover:text-[#D58B55]"
+                className="shrink-0 text-[#C7CACC] transition group-hover:text-[#C91B68]"
               />
             </a>
 
             {/* Location card */}
-            <div className="mt-4 flex items-center gap-4 rounded-2xl border border-white/[0.07] bg-[#1D1D1D] p-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#D58B55]/10 text-[#D58B55]">
+            <div className="mt-4 flex items-center gap-4 rounded-2xl border border-white/[0.07] bg-[#211923] p-4">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#C91B68]/10 text-[#C91B68]">
                 <MapPin size={21} />
               </div>
 
               <div>
-                <p className="text-xs text-[#B7A99A]">
+                <p className="text-xs text-[#C7CACC]">
                   Location
                 </p>
 
@@ -157,7 +156,7 @@ export default function Contact() {
 
             {/* Social links */}
             <div className="mt-9">
-              <p className="mb-4 text-xs tracking-[0.15em] text-[#B7A99A]">
+              <p className="mb-4 text-xs tracking-[0.15em] text-[#C7CACC]">
                 FIND ME ONLINE
               </p>
 
@@ -169,14 +168,14 @@ export default function Contact() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${social.name}: ${social.detail}`}
-                    className="group flex items-center gap-3 rounded-xl border border-white/[0.07] p-3 transition hover:border-[#D58B55]/40 hover:bg-[#D58B55]/4"
+                    className="group flex items-center gap-3 rounded-xl border border-white/[0.07] p-3 transition hover:border-[#C91B68]/40 hover:bg-[#C91B68]/4"
                   >
                     {/* Inline brand icons */}
                     <svg
                       role="img"
                       aria-label={social.name}
                       viewBox="0 0 24 24"
-                      className="h-4.75 w-4.75 shrink-0 fill-[#D58B55] transition-transform group-hover:scale-110"
+                      className="h-4.75 w-4.75 shrink-0 fill-[#C91B68] transition-transform group-hover:scale-110"
                     >
 
                       {social.icon === 'github' ? (
@@ -186,7 +185,7 @@ export default function Contact() {
                       )
 
                         : social.icon === 'leetcode' ? (
-                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="leetcode"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z" fill="#D58B55"></path></svg>
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="leetcode"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z" fill="#C91B68"></path></svg>
                         )
 
                           : social.icon === 'whatsapp' ? (
@@ -202,14 +201,14 @@ export default function Contact() {
                         {social.name}
                       </p>
 
-                      <p className="mt-1 text-xs text-[#B7A99A]">
+                      <p className="mt-1 text-xs text-[#C7CACC]">
                         {social.detail}
                       </p>
                     </div>
 
                     <ArrowUpRight
                       size={15}
-                      className="text-[#B7A99A] transition group-hover:text-[#D58B55]"
+                      className="text-[#C7CACC] transition group-hover:text-[#C91B68]"
                     />
                   </a>
                 ))}
@@ -217,16 +216,16 @@ export default function Contact() {
             </div>
 
             <div className="mt-auto pt-10">
-              <div className="flex items-center gap-2 text-xs text-[#B7A99A]">
-                <span className="h-2 w-2 rounded-full bg-[#D58B55]" />
+              <div className="flex items-center gap-2 text-xs text-[#C7CACC]">
+                <span className="h-2 w-2 rounded-full bg-[#C91B68]" />
                 Always curious. Always building.
               </div>
             </div>
           </div>
 
           {/* Right column: contact form */}
-          <div className="rounded-3xl border border-white/[0.07] bg-[#171717] p-7 sm:p-9 lg:p-10">
-            <span className="text-xs font-medium tracking-[0.2em] text-[#D58B55]">
+          <div className="rounded-3xl border border-white/[0.07] bg-[#18131C] p-7 sm:p-9 lg:p-10">
+            <span className="text-xs font-medium tracking-[0.2em] text-[#C91B68]">
               02 / SEND A MESSAGE
             </span>
 
@@ -234,14 +233,13 @@ export default function Contact() {
               Tell me about your idea.
             </h3>
 
-            <p className="mt-3 text-sm leading-6 text-[#B7A99A]">
+            <p className="mt-3 text-sm leading-6 text-[#C7CACC]">
               Fill in the details below and let&apos;s get the
               conversation started.
             </p>
 
             <form
-            action={formAction}
-              //   onSubmit={handleSubmit}
+              action={formAction}
               className="mt-8 space-y-5"
             >
               {/* Name and email */}
@@ -249,7 +247,7 @@ export default function Contact() {
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="mb-2 block text-sm text-[#F4EBDD]"
+                    className="mb-2 block text-sm text-[#F5F5F5]"
                   >
                     Your name
                   </label>
@@ -261,14 +259,14 @@ export default function Contact() {
                     autoComplete="name"
                     placeholder="John Doe"
                     required
-                    className="w-full rounded-xl border border-white/10 bg-[#202020] px-4 py-3.5 text-sm text-[#F4EBDD] outline-none transition placeholder:text-[#77716B] focus:border-[#D58B55]/70 focus:ring-2 focus:ring-[#D58B55]/10"
+                    className="w-full rounded-xl border border-white/10 bg-[#211923] px-4 py-3.5 text-sm text-[#F5F5F5] outline-none transition placeholder:text-[#8B8993] focus:border-[#C91B68]/70 focus:ring-2 focus:ring-[#C91B68]/10"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="mb-2 block text-sm text-[#F4EBDD]"
+                    className="mb-2 block text-sm text-[#F5F5F5]"
                   >
                     Email address
                   </label>
@@ -280,7 +278,7 @@ export default function Contact() {
                     autoComplete="email"
                     placeholder="john@example.com"
                     required
-                    className="w-full rounded-xl border border-white/9 bg-[#202020] px-4 py-3.5 text-sm text-[#F4EBDD] outline-none transition placeholder:text-[#77716B] focus:border-[#D58B55]/70 focus:ring-2 focus:ring-[#D58B55]/10"
+                    className="w-full rounded-xl border border-white/9 bg-[#211923] px-4 py-3.5 text-sm text-[#F5F5F5] outline-none transition placeholder:text-[#8B8993] focus:border-[#C91B68]/70 focus:ring-2 focus:ring-[#C91B68]/10"
                   />
                 </div>
               </div>
@@ -289,7 +287,7 @@ export default function Contact() {
               <div>
                 <label
                   htmlFor="contact-subject"
-                  className="mb-2 block text-sm text-[#F4EBDD]"
+                  className="mb-2 block text-sm text-[#F5F5F5]"
                 >
                   Subject
                 </label>
@@ -298,8 +296,9 @@ export default function Contact() {
                   id="contact-subject"
                   name="subject"
                   type="text"
+                  required
                   placeholder="What would you like to discuss?"
-                  className="w-full rounded-xl border border-white/9 bg-[#202020] px-4 py-3.5 text-sm text-[#F4EBDD] outline-none transition placeholder:text-[#77716B] focus:border-[#D58B55]/70 focus:ring-2 focus:ring-[#D58B55]/10"
+                  className="w-full rounded-xl border border-white/9 bg-[#211923] px-4 py-3.5 text-sm text-[#F5F5F5] outline-none transition placeholder:text-[#8B8993] focus:border-[#C91B68]/70 focus:ring-2 focus:ring-[#C91B68]/10"
                 />
               </div>
 
@@ -307,7 +306,7 @@ export default function Contact() {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="mb-2 block text-sm text-[#F4EBDD]"
+                  className="mb-2 block text-sm text-[#F5F5F5]"
                 >
                   Your message
                 </label>
@@ -318,28 +317,36 @@ export default function Contact() {
                   rows={5}
                   placeholder="Tell me a little about your project or idea..."
                   required
-                  className="w-full resize-y rounded-xl border border-white/9 bg-[#202020] px-4 py-3.5 text-sm leading-6 text-[#F4EBDD] outline-none transition placeholder:text-[#77716B] focus:border-[#D58B55]/70 focus:ring-2 focus:ring-[#D58B55]/10"
+                  className="w-full resize-y rounded-xl border border-white/9 bg-[#211923] px-4 py-3.5 text-sm leading-6 text-[#F5F5F5] outline-none transition placeholder:text-[#8B8993] focus:border-[#C91B68]/70 focus:ring-2 focus:ring-[#C91B68]/10"
                 />
               </div>
 
               {/* Submit button */}
               <button
                 type="submit"
-                className="group flex w-full items-center justify-center gap-3 rounded-xl bg-[#D58B55] px-6 py-4 text-sm font-semibold text-[#171717] transition hover:bg-[#E5A16F] focus:outline-none focus:ring-2 focus:ring-[#D58B55] focus:ring-offset-2 focus:ring-offset-[#171717]"
+                disabled={isPending}
+                className="disabled:cursor-not-allowed disabled:opacity-50 group flex w-full items-center justify-center gap-3 rounded-xl bg-[#C91B68] px-6 py-4 text-sm font-semibold text-[#F5F5F5] transition hover:bg-[#809FFF] hover:text-[#0D0F12] focus:outline-none focus:ring-2 focus:ring-[#C91B68] focus:ring-offset-2 focus:ring-offset-[#18131C]"
               >
+                {isPending ? 'Sending...' : 'Send Email'}
                 <Send size={17} />
-
-
-
-                <ArrowUpRight
-                  size={17}
-                  className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                />
               </button>
 
-              <p className="text-center text-xs leading-5 text-[#8D8176]">
-                Your email app will open with your message ready
-                to send. Nothing is submitted to a server.
+              {/* Success or failure message */}
+              {!isPending && state.message && (
+                <p
+                  role={state.success ? 'status' : 'alert'}
+                  className={`rounded-xl border p-4 text-center text-sm font-medium ${
+                    state.success
+                      ? 'border-green-500/30 bg-green-500/10 text-green-400'
+                      : 'border-red-500/30 bg-red-500/10 text-red-400'
+                  }`}
+                >
+                  {state.message}
+                </p>
+              )}
+
+              <p className="text-center text-xs leading-5 text-[#9A99A3]">
+                Your message will be sent through this contact form.
               </p>
             </form>
           </div>
@@ -349,19 +356,19 @@ export default function Contact() {
         <div className="mt-14 flex flex-col items-center justify-between gap-5 border-t border-white/8 pt-8 text-center sm:flex-row sm:text-left">
           <a
             href="#home"
-            className="inline-flex items-center gap-2 text-sm text-[#B7A99A] transition hover:text-[#D58B55]"
+            className="inline-flex items-center gap-2 text-sm text-[#C7CACC] transition hover:text-[#C91B68]"
           >
             Back to top
             <ArrowDown size={15} className="rotate-180" />
           </a>
 
-          <p className="text-xs text-[#8D8176]">
+          <p className="text-xs text-[#9A99A3]">
             © 2026 · Built with curiosity and code.
           </p>
 
           <a
             href={`mailto:${EMAIL}`}
-            className="text-sm text-[#D58B55] transition hover:text-[#E5A16F]"
+            className="text-sm text-[#C91B68] transition hover:text-[#809FFF]"
           >
             Let&apos;s connect ↗
           </a>

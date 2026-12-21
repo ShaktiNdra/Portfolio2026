@@ -1,8 +1,7 @@
-'use client';
+"use client";
 
-import { Suspense, useEffect, useRef, useState } from 'react';
-import { Canvas } from '@react-three/fiber';
-import { Environment } from '@react-three/drei';
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 
 import {
   ArrowDownToLine,
@@ -10,7 +9,6 @@ import {
   Code2,
   BrainCircuit,
   Layers3,
-  Sparkles,
   Atom,
   Globe,
   FileCode2,
@@ -19,230 +17,345 @@ import {
   Table2,
   Terminal,
   Braces,
-  // Network,
-  MessageSquareText,
-  Workflow
-} from 'lucide-react';
-
-import Avastar from './Avastar';
-
-const technologies = [
-  { name: 'React.js', icon: Atom },
-  { name: 'Next.js', icon: Globe },
-  { name: 'TypeScript', icon: FileCode2 },
-  { name: 'Node.js', icon: Server },
-  { name: 'MongoDB', icon: Database },
-  { name: 'PostgreSQL', icon: Table2 },
-  { name: 'C++', icon: Braces },
-  { name: 'Python', icon: Terminal },
-  { name: 'AI/ML', icon: BrainCircuit },
-];
-
-const stats = [
-  { value: '5+', label: 'Projects', icon: Layers3 },
-  { value: '160+', label: 'LeetCode Problems', icon: Code2 },
-  { value: 'AI/ML', label: 'Hands-on Experience', icon: BrainCircuit },
-];
+} from "lucide-react";
 
 export default function About() {
   const sectionRef = useRef<HTMLElement>(null);
-  const avatarRef = useRef<HTMLDivElement>(null);
-  const pointerRef = useRef({ x: 0 });
-  const [inView, setInView] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
 
-  // Trigger the avatar entrance when it scrolls into view.
-  useEffect(() => {
-    const element = avatarRef.current;
-    if (!element) return;
+  // Detect when the About section enters the viewport
+ useEffect(() => {
+  const section = sectionRef.current;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setInView(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.2 },
-    );
+  if (!section) return;
 
-    observer.observe(element);
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+        setIsVisible(true);
+        observer.disconnect();
+      }
+    },
+    {
+      threshold: 0.5,
+    }
+  );
 
-    return () => observer.disconnect();
-  }, []);
+  observer.observe(section);
 
-  // Track the cursor across the whole About section.
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
+  return () => observer.disconnect();
+}, []);
 
-    const onMove = (e: PointerEvent) => {
-      const sectionRect = section.getBoundingClientRect();
-      const avatarRect = avatarRef.current?.getBoundingClientRect();
+  const stats = [
+    {
+      value: "5+",
+      label: "Projects",
+      icon: Code2,
+    },
+    {
+      value: "10+",
+      label: "Technologies",
+      icon: Layers3,
+    },
+    {
+      value: "AI/ML",
+      label: "Exploring",
+      icon: BrainCircuit,
+    },
+  ];
 
-      // Origin = center of the avatar, so it faces front when the cursor is over it.
-      const originX = avatarRect
-        ? avatarRect.left + avatarRect.width / 2
-        : sectionRect.left + sectionRect.width / 2;
+  const technologies = [
+    { name: "React.js", icon: Atom },
+    { name: "Next.js", icon: Globe },
+    { name: "TypeScript", icon: FileCode2 },
+    { name: "Node.js", icon: Server },
+    { name: "MongoDB", icon: Database },
+    { name: "PostgreSQL", icon: Table2 },
+    { name: "Python", icon: Terminal },
+    { name: "C++", icon: Braces },
+  ];
 
-      // Full rotation is reached at the edge of the section.
-      const x = (e.clientX - originX) / (sectionRect.width / 2);
-      pointerRef.current.x = Math.max(-1, Math.min(1, x));
-    };
+  // Reusable scroll animation
+  const reveal = `
+    transition-[opacity,translate,transform]
+    duration-700 ease-out
 
-    const onLeave = () => {
-      pointerRef.current.x = 0; // face front when the cursor leaves
-    };
+    motion-reduce:transition-none
+    motion-reduce:translate-y-0
+    motion-reduce:opacity-100
 
-    section.addEventListener('pointermove', onMove);
-    section.addEventListener('pointerleave', onLeave);
-
-    return () => {
-      section.removeEventListener('pointermove', onMove);
-      section.removeEventListener('pointerleave', onLeave);
-    };
-  }, []);
-
-  
+    ${
+      isVisible
+        ? "translate-y-0 opacity-100"
+        : "translate-y-10 opacity-0"
+    }
+  `;
 
   return (
     <section
       ref={sectionRef}
       id="about"
-      className="relative overflow-hidden bg-[#111212] px-5 py-20 text-[#F4EBDD] sm:px-8 lg:px-16 lg:py-28 scroll-mt-24"
+      className="relative w-full overflow-hidden
+        bg-[#0D0F12] text-[#F5F5F5]
+        px-6 pt-16 pb-0
+        lg:px-16 lg:pt-20
+        scroll-mt-24 border-t border-white/5"
     >
-      {/* Subtle copper background glow */}
-      <div className="pointer-events-none absolute left-0 top-1/3 h-72 w-72 rounded-full bg-[#D58B55]/9 blur-[100px]" />
 
-      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 md:grid-cols-2 lg:gap-16">
-        {/* Left: 3D Avatar */}
+      <div
+        className="relative mx-auto grid max-w-7xl
+          grid-cols-1 md:grid-cols-[1fr_1.12fr]
+          items-stretch gap-8 lg:gap-12"
+      >
+
+        {/* LEFT SIDE - PORTRAIT */}
         <div
-          ref={avatarRef}
-          className="relative mx-auto h-110 w-full max-w-105 sm:h-135 sm:max-w-125 md:h-145 md:max-w-none lg:h-165"
+          className="relative order-2 md:order-1
+            min-h-87.5 sm:min-h-112.5
+            md:min-h-125 lg:min-h-150"
         >
-          <div className="absolute inset-x-6 bottom-6 top-6 rounded-[45%] border border-[#D58B55]/20 bg-linear-to-b from-[#292522] to-transparent sm:inset-x-10" />
 
-          <div className="absolute left-2 top-6 z-10 flex items-center gap-2 rounded-full border border-[#D58B55]/25 bg-[#292522]/90 px-3 py-2 text-[10px] text-[#B7A99A] backdrop-blur sm:left-5 sm:top-10 sm:text-xs">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-[#D58B55]" />
-            DEVELOPER MODE
-          </div>
+          <div
+            className={`absolute inset-0 mx-auto
+              w-full max-w-140
+              origin-bottom
+              transition-[opacity,translate,scale,transform]
+              duration-1200 ease-out
 
-          <Canvas
-            className="absolute! inset-0"
-            camera={{ position: [0, 0, 5], fov: 40 }}
-            dpr={[1, 1.5]}
+              motion-reduce:transition-none
+              motion-reduce:translate-y-0
+              motion-reduce:scale-100
+              motion-reduce:opacity-100
+
+              ${
+                isVisible
+                  ? "translate-y-0 scale-100 opacity-100"
+                  : "translate-y-16 scale-95 opacity-0"
+              }
+            `}
           >
-            <ambientLight intensity={1.8} />
 
-            <directionalLight position={[3, 5, 5]} intensity={2.5} />
-
-            <directionalLight
-              position={[-3, 2, -2]}
-              intensity={1.5}
-              color="#D58B55"
+            <Image
+              src="/AboutImg.png"
+              alt="Shaktindra Sahoo"
+              fill
+              sizes="(max-width: 768px) 90vw, 560px"
+              className="object-contain object-bottom"
             />
 
-            <Suspense fallback={null}>
-              <Avastar active={inView} pointerRef={pointerRef} />
-            </Suspense>
-
-            <Suspense fallback={null}>
-              <Environment preset="city" />
-            </Suspense>
-          </Canvas>
-
-          <div className="absolute bottom-2 right-2 z-10 flex items-center gap-2 rounded-xl border border-white/10 bg-[#292522]/95 px-3 py-2 shadow-xl backdrop-blur sm:bottom-5 sm:px-4 sm:py-3">
-            <Sparkles size={17} className="text-[#D58B55]" />
-
-            <span className="text-xs font-medium sm:text-sm">
-              Building &amp; Learning
-            </span>
           </div>
+
         </div>
 
-        {/* Right: About content */}
-        <div className="py-4">
-          <div className="mb-5 flex items-center gap-3">
-            <span className="h-px w-9 bg-[#D58B55]" />
+        {/* RIGHT SIDE - CONTENT */}
+        <div
+          className="relative order-1 md:order-2
+            flex flex-col justify-center
+            md:py-12 lg:pb-16"
+        >
 
-            <p className="text-xs font-semibold tracking-[0.28em] text-[#D58B55]">
+          {/* SECTION LABEL */}
+          <div
+            className={`mb-4 flex items-center gap-3
+              ${reveal} delay-100`}
+          >
+
+            <span className="h-px w-10 bg-[#C91B68]" />
+
+            <p className="text-xs font-semibold
+              tracking-[0.25em] text-[#C91B68]"
+            >
               GET TO KNOW ME
             </p>
+
           </div>
 
-          <h2 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-            About <span className="text-[#D58B55]">Me.</span>
+          {/* HEADING */}
+          <h2
+            className={`text-4xl sm:text-5xl lg:text-6xl
+              font-extrabold tracking-tight
+              ${reveal} delay-200`}
+          >
+
+            About{" "}
+
+            <span className="text-[#C91B68]">
+              Me.
+            </span>
+
           </h2>
 
-          <p className="mt-6 max-w-xl text-base leading-8 text-[#B7A99A]">
-          I’m driven by the challenge of turning complex ideas into practical software. I build full-stack applications, develop AI-powered solutions, and solve challenging problems using C++ and DSA. With knowledge of system design, I focus on understanding how software components work together to create scalable, efficient, and reliable systems.
+          {/* DESCRIPTION */}
+          <p
+            className={`mt-5 max-w-xl text-base
+              leading-8 text-[#C7CACC]
+              ${reveal} delay-350`}
+          >
+
+            I'm a full-stack developer passionate about building
+            scalable applications, solving problems with C++ and DSA,
+            and exploring AI/ML and system design to create reliable
+            software solutions.
+
           </p>
 
-          {/* Stats */}
-          <div className="mt-8 grid grid-cols-3 gap-3">
-            {stats.map(({ value, label, icon: Icon }) => (
+          {/* STATISTICS */}
+          <div className="mt-7 grid grid-cols-3 gap-3">
+
+            {stats.map(({ value, label, icon: Icon }, index) => (
+
               <div
                 key={label}
-                className="rounded-2xl border border-white/8 bg-[#292522]/70 p-3 transition-colors hover:border-[#D58B55]/50 sm:p-4"
+                style={{
+                  transitionDelay: `${500 + index * 120}ms`,
+                }}
+                className={reveal}
               >
-                <Icon size={19} className="mb-4 text-[#D58B55]" />
 
-                <p className="text-xl font-bold sm:text-2xl">{value}</p>
+                <div
+                  className="h-full rounded-2xl
+                    border border-white/8
+                    bg-[#18131C] p-3 sm:p-4
+                    transition-all duration-300
+                    hover:-translate-y-1
+                    hover:border-[#C91B68]/50
+                    hover:shadow-[0_0_20px_rgba(201,27,104,0.12)]"
+                >
 
-                <p className="mt-1 text-xs text-[#B7A99A] sm:text-sm">
-                  {label}
-                </p>
+                  <Icon
+                    size={21}
+                    className="mb-3 text-[#C91B68]"
+                  />
+
+                  <p className="text-xl sm:text-2xl font-bold">
+                    {value}
+                  </p>
+
+                  <p className="mt-1 text-xs sm:text-sm
+                    wrap-break-word text-[#C7CACC]"
+                  >
+                    {label}
+                  </p>
+
+                </div>
+
               </div>
+
             ))}
+
           </div>
 
-          {/* Technologies with Lucide React icons */}
+          {/* TECHNOLOGIES SECTION */}
           <div className="mt-8">
-            <p className="mb-4 text-sm font-semibold text-[#F4EBDD]">
+
+            <p
+              className={`mb-4 text-xs font-semibold
+                tracking-widest text-[#F5F5F5]
+                ${reveal} delay-850`}
+            >
               TECHNOLOGIES I WORK WITH
             </p>
 
-            <div className="flex flex-wrap gap-3">
-              {technologies.map(({ name, icon: Icon }) => (
+            <div className="flex flex-wrap gap-2.5">
+
+              {technologies.map(({ name, icon: Icon }, index) => (
+
                 <div
                   key={name}
-                  className="group inline-flex items-center gap-2.5 rounded-xl border border-[#D58B55]/20 bg-[#292522]/80 px-3.5 py-2.5 transition-all duration-300 hover:-translate-y-1 hover:border-[#D58B55]/60 hover:bg-[#D58B55]/10 hover:shadow-[0_0_18px_rgba(213,139,85,0.12)]"
+                  style={{
+                    transitionDelay: `${950 + index * 80}ms`,
+                  }}
+                  className={reveal}
                 >
-                  <Icon
-                    size={19}
-                    strokeWidth={1.8}
-                    className="shrink-0 text-[#D58B55] transition-transform duration-300 group-hover:scale-110"
-                    aria-hidden="true"
-                  />
 
-                  <span className="text-sm font-medium text-[#B7A99A] transition-colors duration-300 group-hover:text-[#F4EBDD]">
-                    {name}
-                  </span>
+                  <div
+                    className="group inline-flex items-center gap-2
+                      rounded-lg border border-[#C91B68]/20
+                      bg-[#18131C] px-3.5 py-2.5
+                      transition-all duration-300
+                      hover:-translate-y-1
+                      hover:border-[#C91B68]/60
+                      hover:bg-[#C91B68]/10
+                      hover:shadow-[0_0_15px_rgba(201,27,104,0.15)]"
+                  >
+
+                    <Icon
+                      size={18}
+                      strokeWidth={1.8}
+                      className="shrink-0 text-[#C91B68]
+                        transition-transform duration-300
+                        group-hover:scale-110"
+                    />
+
+                    <span className="text-sm text-[#C7CACC]
+                      group-hover:text-white"
+                    >
+                      {name}
+                    </span>
+
+                  </div>
+
                 </div>
+
               ))}
+
             </div>
+
           </div>
 
-          {/* Buttons */}
-          <div className="mt-9 flex flex-wrap gap-4">
-            <a
-              href="/resume.pdf"
-              download
-              className="inline-flex items-center gap-2 rounded-xl bg-[#D58B55] px-5 py-3 font-semibold text-[#171717] transition-all hover:-translate-y-0.5 hover:bg-[#E5A777]"
-            >
-              <ArrowDownToLine size={18} />
-              Download Resume
-            </a>
+          {/* ACTION BUTTONS */}
+          <div className="mt-8 flex flex-wrap gap-4">
 
-            <a
-              href="#projects"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-5 py-3 font-medium text-[#F4EBDD] transition-all hover:border-[#D58B55]/60 hover:text-[#D58B55]"
-            >
-              Explore Projects
-              <ArrowUpRight size={17} />
-            </a>
+            {/* Download Resume */}
+            <div className={`${reveal} delay-1600`}>
+
+              <a
+                href="/resume.pdf"
+                download
+                className="inline-flex items-center gap-2
+                  rounded-full bg-[#C91B68]
+                  px-6 py-3 text-sm font-semibold text-white
+                  shadow-[0_0_20px_rgba(201,27,104,0.18)]
+                  transition-all duration-300
+                  hover:-translate-y-1 hover:bg-[#809FFF]
+                  hover:text-[#0D0F12]"
+              >
+
+                <ArrowDownToLine size={18} />
+
+                Download Resume
+
+              </a>
+
+            </div>
+
+            {/* Explore Projects */}
+            <div className={`${reveal} delay-1750`}>
+
+              <a
+                href="#projects"
+                className="inline-flex items-center gap-2
+                  rounded-full border border-[#C91B68]/50
+                  px-6 py-3 text-sm font-medium text-[#F5F5F5]
+                  transition-all duration-300
+                  hover:-translate-y-1 hover:border-[#809FFF]
+                  hover:bg-[#809FFF]/10"
+              >
+
+                Explore Projects
+
+                <ArrowUpRight size={18} />
+
+              </a>
+
+            </div>
+
           </div>
+
         </div>
+
       </div>
+
     </section>
   );
 }

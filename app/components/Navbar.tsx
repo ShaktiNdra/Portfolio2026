@@ -144,7 +144,7 @@ const scrollToSection = (
                     shadow-[0_8px_35px_rgba(0,0,0,0.12)]
                     backdrop-blur-2xl
                     transition-all duration-300
-                    hover:border-[#D58B55]/30
+                    hover:border-[#C91B68]/30
                     hover:shadow-[0_12px_40px_rgba(0,0,0,0.18)]
                 "
             >
@@ -169,16 +169,16 @@ const scrollToSection = (
                             className="
                                 shrink-0 rounded-lg px-3 py-2
                                 text-base font-semibold tracking-wide
-                                text-[#F4EBDD]
+                                text-[#F5F5F5]
                                 transition-colors duration-300
-                                hover:text-[#D58B55]
+                                hover:text-[#809FFF]
                                 focus-visible:outline-none
                                 focus-visible:ring-2
-                                focus-visible:ring-[#D58B55]
+                                focus-visible:ring-[#C91B68]
                             "
                         >
                             Shaktindra
-                            <span className="text-[#D58B55]">.</span>
+                            <span className="text-[#C91B68]">.</span>
                         </Link>
 
                         {/* Desktop navigation */}
@@ -212,11 +212,11 @@ const scrollToSection = (
                                                 active:translate-y-0
                                                 focus-visible:outline-none
                                                 focus-visible:ring-2
-                                                focus-visible:ring-[#D58B55]
+                                                focus-visible:ring-[#C91B68]
                                                 ${
                                                     isActive
-                                                        ? 'bg-[#D58B55]/9-[#D58B55]'
-                                                        : 'text-[#B7A99A] hover:bg-white/5.5er:text-[#F4EBDD]'
+                                                        ? 'bg-[#C91B68]/9 text-[#C91B68]'
+                                                        : 'text-[#C7CACC] hover:bg-white/5.5 hover:text-[#809FFF]'
                                                 }
                                             `}
                                         >
@@ -243,8 +243,8 @@ const scrollToSection = (
                                                     className="
                                                         absolute bottom-1 left-1/2
                                                         h-0.5 w-4 -translate-x-1/2
-                                                        rounded-full bg-[#D58B55]
-                                                        shadow-[0_0_8px_rgba(213,139,85,0.7)]
+                                                        rounded-full bg-[#C91B68]
+                                                        shadow-[0_0_8px_rgba(201,27,104,0.7)]
                                                     "
                                                 />
                                             )}
@@ -262,18 +262,18 @@ const scrollToSection = (
                             }
                             className="
                                 hidden shrink-0 items-center gap-1.5
-                                rounded-xl border border-[#D58B55]/30
-                                bg-[#D58B55]/[0.07]
+                                rounded-xl border border-[#C91B68]/30
+                                bg-[#C91B68]/[0.07]
                                 px-3.5 py-2.5
-                                text-xs font-semibold text-[#D58B55]
+                                text-xs font-semibold text-[#C91B68]
                                 transition-all duration-300
                                 hover:-translate-y-0.5
-                                hover:border-[#D58B55]/60
-                                hover:bg-[#D58B55]/13
-                                hover:shadow-[0_5px_20px_rgba(213,139,85,0.10)]
+                                hover:border-[#C91B68]/60
+                                hover:bg-[#C91B68]/13
+                                hover:shadow-[0_5px_20px_rgba(201,27,104,0.10)]
                                 focus-visible:outline-none
                                 focus-visible:ring-2
-                                focus-visible:ring-[#D58B55]
+                                focus-visible:ring-[#C91B68]
                                 lg:flex
                             "
                         >
@@ -297,13 +297,13 @@ const scrollToSection = (
                             className="
                                 flex h-10 w-10 shrink-0 items-center justify-center
                                 rounded-xl border border-white/12
-                                bg-white/4-[#D58B55]
+                                bg-white/4 text-[#C91B68]
                                 transition-all duration-300
-                                hover:border-[#D58B55]/40
-                                hover:bg-[#D58B55]/8
+                                hover:border-[#C91B68]/40
+                                hover:bg-[#C91B68]/8
                                 focus-visible:outline-none
                                 focus-visible:ring-2
-                                focus-visible:ring-[#D58B55]
+                                focus-visible:ring-[#C91B68]
                                 md:hidden
                             "
                         >
@@ -363,8 +363,8 @@ const scrollToSection = (
                                                         hover:translate-x-0.5
                                                         ${
                                                             isActive
-                                                                ? 'border-[#D58B55]/20 bg-[#D58B55]/8 text-[#D58B55]'
-                                                                : 'border-transparent text-[#B7A99A] hover:bg-white/4.5 hover:text-[#F4EBDD]'
+                                                                ? 'border-[#C91B68]/20 bg-[#C91B68]/8 text-[#C91B68]'
+                                                                : 'border-transparent text-[#C7CACC] hover:bg-white/4.5 hover:text-[#809FFF]'
                                                         }
                                                     `}
                                                 >
@@ -375,8 +375,8 @@ const scrollToSection = (
                                                             aria-hidden="true"
                                                             className="
                                                                 h-1.5 w-1.5 rounded-full
-                                                                bg-[#D58B55]
-                                                                shadow-[0_0_8px_rgba(213,139,85,0.7)]
+                                                                bg-[#C91B68]
+                                                                shadow-[0_0_8px_rgba(201,27,104,0.7)]
                                                             "
                                                         />
                                                     )}
