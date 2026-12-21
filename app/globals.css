@@ -31,4 +31,41 @@ html {
   }
 }
  */
+/* Custom scrollbar */
 
+/* Firefox */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #C91B68 #0D0F12;
+}
+
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+/* Scrollbar background */
+::-webkit-scrollbar-track {
+  background: #0D0F12;
+}
+
+/* Scrollbar thumb */
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    #C91B68,
+    #781040
+  );
+  border-radius: 10px;
+}
+
+/* Hover effect */
+::-webkit-scrollbar-thumb:hover {
+  background: #809FFF;
+}
+
+/* Scrollbar corner */
+::-webkit-scrollbar-corner {
+  background: #0D0F12;
+}
